@@ -1,70 +1,27 @@
-/* 색은 모두 토큰으로. --h(색상)·--c(채도 배율)만 바꾸면 테마가 바뀝니다. */
+/* 애플 스타일·라이트 전용. 색은 모두 토큰이며, 관리자 테마는 포인트 색만 바꿉니다. */
 :root {
-  --h: 295; --c: 1;
-  color-scheme: light;
-  --bg: oklch(0.975 calc(0.010 * var(--c)) var(--h));
+  color-scheme: only light;
+  --bg: #f5f5f7;
   --card: #ffffff;
-  --ink: oklch(0.24 calc(0.020 * var(--c)) var(--h));
-  --muted: oklch(0.49 calc(0.035 * var(--c)) var(--h));
-  --line: oklch(0.89 calc(0.025 * var(--c)) var(--h));
-  --line-strong: oklch(0.62 calc(0.060 * var(--c)) var(--h));
-  --accent: oklch(0.52 calc(0.140 * var(--c)) var(--h));
-  --accent-text: oklch(0.46 calc(0.140 * var(--c)) var(--h));
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e5e5ea;
+  --line-strong: #86868b;
+  --accent: #0071e3;
+  --accent-text: #0066cc;
   --accent-ink: #ffffff;
-  --accent-soft: oklch(0.95 calc(0.030 * var(--c)) var(--h));
-  --chip: oklch(0.93 calc(0.015 * var(--c)) var(--h));
-  --hero-1: oklch(0.50 calc(0.140 * var(--c)) var(--h));
-  --hero-2: oklch(0.37 calc(0.120 * var(--c)) var(--h));
-  --warn: #b8435a;
-  --warn-soft: #fbe9ee;
-  --ok: #1fa45a;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(30, 20, 50, 0.06), 0 4px 14px rgba(30, 20, 50, 0.06);
-}
-:root[data-accent="forest"] { --h: 155; }
-:root[data-accent="ocean"] { --h: 250; }
-:root[data-accent="sunset"] { --h: 35; }
-:root[data-accent="ink"] { --h: 280; --c: 0.12; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: oklch(0.18 calc(0.015 * var(--c)) var(--h));
-    --card: oklch(0.22 calc(0.020 * var(--c)) var(--h));
-    --ink: oklch(0.94 calc(0.012 * var(--c)) var(--h));
-    --muted: oklch(0.76 calc(0.030 * var(--c)) var(--h));
-    --line: oklch(0.34 calc(0.030 * var(--c)) var(--h));
-    --line-strong: oklch(0.56 calc(0.050 * var(--c)) var(--h));
-    --accent: oklch(0.76 calc(0.120 * var(--c)) var(--h));
-    --accent-text: oklch(0.80 calc(0.110 * var(--c)) var(--h));
-    --accent-ink: oklch(0.18 calc(0.030 * var(--c)) var(--h));
-    --accent-soft: oklch(0.29 calc(0.050 * var(--c)) var(--h));
-    --chip: oklch(0.32 calc(0.025 * var(--c)) var(--h));
-    --hero-1: oklch(0.42 calc(0.120 * var(--c)) var(--h));
-    --hero-2: oklch(0.30 calc(0.090 * var(--c)) var(--h));
-    --warn: #f08aa0;
-    --warn-soft: #3a2229;
-    --shadow: none;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: oklch(0.18 calc(0.015 * var(--c)) var(--h));
-  --card: oklch(0.22 calc(0.020 * var(--c)) var(--h));
-  --ink: oklch(0.94 calc(0.012 * var(--c)) var(--h));
-  --muted: oklch(0.76 calc(0.030 * var(--c)) var(--h));
-  --line: oklch(0.34 calc(0.030 * var(--c)) var(--h));
-  --line-strong: oklch(0.56 calc(0.050 * var(--c)) var(--h));
-  --accent: oklch(0.76 calc(0.120 * var(--c)) var(--h));
-  --accent-text: oklch(0.80 calc(0.110 * var(--c)) var(--h));
-  --accent-ink: oklch(0.18 calc(0.030 * var(--c)) var(--h));
-  --accent-soft: oklch(0.29 calc(0.050 * var(--c)) var(--h));
-  --chip: oklch(0.32 calc(0.025 * var(--c)) var(--h));
-  --hero-1: oklch(0.42 calc(0.120 * var(--c)) var(--h));
-  --hero-2: oklch(0.30 calc(0.090 * var(--c)) var(--h));
-  --warn: #f08aa0;
-  --warn-soft: #3a2229;
+  --accent-soft: #eaf3fd;
+  --chip: #f0f0f2;
+  --warn: #c4001a;
+  --warn-soft: #fff0f1;
+  --ok: #34c759;
+  --radius: 18px;
   --shadow: none;
 }
+:root[data-accent="lilac"] { --accent: #7c5cbf; --accent-text: #6a4aad; --accent-soft: #f1ecfa; }
+:root[data-accent="forest"] { --accent: #2f7d55; --accent-text: #256a47; --accent-soft: #e9f5ee; }
+:root[data-accent="sunset"] { --accent: #c0573c; --accent-text: #a5452c; --accent-soft: #fbeeea; }
+:root[data-accent="ink"] { --accent: #1d1d1f; --accent-text: #1d1d1f; --accent-soft: #ececef; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); min-height: 100%; }
@@ -72,7 +29,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
   font-size: 16px;
   line-height: 1.55;
   word-break: keep-all;
@@ -119,7 +77,7 @@ label.field { display: block; margin: 14px 0 6px; font-weight: 600; }
 .hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
 input[type="text"], input[type="search"], input[type="number"], input[type="datetime-local"], textarea, select {
   width: 100%; font: inherit; color: var(--ink); background: var(--card);
-  border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px;
+  border: 1px solid var(--line-strong); border-radius: 12px; padding: 11px 14px;
 }
 textarea { min-height: 84px; resize: vertical; }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -144,7 +102,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 16px; cursor: pointer;
+  font: inherit; font-weight: 600; border-radius: 999px; padding: 11px 18px; cursor: pointer;
   border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); text-decoration: none;
 }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -189,18 +147,17 @@ footer a { color: var(--muted); }
 .search { margin: 4px 0 12px; }
 
 /* ---------- 응답 화면 (참고 디자인) ---------- */
-.hero { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); margin: 12px 0 14px; padding: 18px 16px 20px; border-radius: 20px; }
-.hero h1 { font-size: 1.4rem; margin: 6px 0 2px; letter-spacing: -0.02em; }
-.hero p { margin: 0; opacity: 1; font-size: 1rem; font-weight: 500; white-space: pre-line; }
-.hero .meta { color: #fff; }
-.hero .orig { margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.35); }
-.hero .orig summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; list-style: none; }
+.hero { background: var(--card); color: var(--ink); border: 1px solid var(--line); margin: 12px 0 14px; padding: 18px 16px 20px; border-radius: 22px; }
+.hero h1 { font-size: 1.4rem; margin: 6px 0 2px; letter-spacing: -0.022em; }
+.hero p { margin: 0; font-size: 1rem; white-space: pre-line; }
+.hero .meta { color: var(--muted); }
+.hero .orig { margin-top: 12px; border-top: 1px solid var(--line); }
+.hero .orig summary { min-height: 44px; margin: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--accent-text); font-size: 0.95rem; font-weight: 600; list-style: none; }
 .hero .orig summary::-webkit-details-marker { display: none; }
 .hero .orig summary::after { content: "▾"; }
 .hero .orig[open] summary::after { content: "▴"; }
-.hero .orig summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.hero .pill { background: rgba(0, 0, 0, 0.24); color: #fff; }
-.hero .btn { background: rgba(0, 0, 0, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.hero .orig p { color: var(--muted); }
+.hero .btn { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
 .hero .top { display: flex; align-items: center; gap: 8px; }
 .sec-h { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
 .sec-h .ic { color: var(--accent); width: 20px; height: 20px; flex: none; }
@@ -222,19 +179,19 @@ footer a { color: var(--muted); }
 .person .who .row1 { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
 .person .who .what { color: var(--muted); font-size: 0.88rem; }
 .btn.kakao { background: #fee500; color: #191919; border-color: #fee500; }
-.bottombar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); z-index: 5; }
+.bottombar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); z-index: 5; }
 .bottombar .in { max-width: 640px; margin: 0 auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; }
 .bottombar .sum { flex: 1; min-width: 0; }
 .bottombar .sum small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bottombar .sum b { font-size: 1.25rem; }
-.bottombar .btn { padding: 13px 22px; border-radius: 14px; font-size: 1rem; }
+.bottombar .btn { padding: 13px 24px; font-size: 1rem; }
 body.has-bar .wrap { padding-bottom: 110px; }
 @media (min-width: 560px) { .grid2 { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- 응답 화면 시각 위계 보강 (body:has(.hero) = 응답 화면만) ---------- */
 body:has(.hero) .hero { padding: 22px 16px 24px; margin-bottom: 18px; }
-body:has(.hero) .hero h1 { font-size: 1.55rem; font-weight: 800; line-height: 1.3; margin: 10px 0 6px; }
-body:has(.hero) .hero p { font-size: 0.98rem; line-height: 1.65; }
+body:has(.hero) .hero h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.3; margin: 10px 0 6px; }
+body:has(.hero) .hero p { font-size: 1rem; line-height: 1.6; }
 body:has(.hero) .hero .meta { font-size: 0.92rem; font-weight: 600; margin-top: 12px !important; }
 body:has(.hero) .card { padding: 18px 16px; margin-bottom: 14px; }
 body:has(.hero) .sec-h { align-items: flex-start; font-size: 1.1rem; line-height: 1.4; margin-bottom: 14px; }
@@ -251,15 +208,13 @@ body:has(.hero) .names { margin: 0 0 8px; line-height: 1.5; }
 /* 2단계: 조작성·접근성·오류 안내 */
 body:has(.hero) .hero .btn.small { min-height: 44px; padding: 8px 14px; font-size: 0.9rem; }
 body:has(.hero) .hero .pill { font-size: 0.82rem; padding: 4px 10px; }
-body:has(.hero) .hero .pill.urgent { background: #fff; color: #9f2f47; font-weight: 800; text-shadow: none; }
+body:has(.hero) .hero .pill.urgent { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
 body:has(.hero) .stepper button { width: 44px; height: 44px; }
 body:has(.hero) .btn:focus-visible, body:has(.hero) .stepper button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-body:has(.hero) .hero .btn:focus-visible { outline-color: #fff; }
 body:has(.hero) .stepper:focus-within, body:has(.hero) .menu-item:focus-within { border-color: var(--accent); }
 body:has(.hero) .errors { color: var(--ink); font-weight: 600; font-size: 1rem; line-height: 1.5; padding: 12px 14px; margin: 14px 0 4px; border: 1px solid var(--warn); border-left-width: 6px; scroll-margin-bottom: 110px; }
 body:has(.hero) .choice.taken span { opacity: 1; color: var(--muted); border-style: dashed; background: var(--chip); text-decoration: line-through; }
 body:has(.hero) .choice.taken span::after { content: " 응답함"; font-size: 0.78rem; font-weight: 600; margin-left: 6px; text-decoration: none; display: inline-block; }
-body:has(.hero) .bottombar { box-shadow: 0 -6px 18px rgba(30, 20, 50, 0.1); }
 body:has(.hero) .bottombar .sum small { font-size: 0.85rem; }
 body:has(.hero) .bottombar .sum b { font-weight: 800; }
 /* 3단계: 현황판 가독성·저장 완료 안내 */
@@ -318,10 +273,3 @@ dialog.theme .section-title { margin: 14px 0 8px; }
 .swatch input:checked + i { box-shadow: 0 0 0 3px var(--ink); }
 .swatch input:checked ~ span { color: var(--ink); font-weight: 600; }
 .swatch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 4px; }
-.seg { display: flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
-.seg label { flex: 1; position: relative; }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg span { display: block; text-align: center; padding: 9px 0; cursor: pointer; }
-.seg label + label span { border-left: 1px solid var(--line-strong); }
-.seg input:checked + span { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
