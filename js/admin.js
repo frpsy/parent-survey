@@ -172,8 +172,10 @@ async function viewEdit(state, draft, hasResponses) {
         <select id="group">${groups.map((g) => `<option value="${g.id}" ${draft.group === g.id ? "selected" : ""}>${escapeHtml(g.name)}</option>`).join("")}</select>
         <label class="field">제목</label>
         <input type="text" id="title" value="${escapeHtml(draft.title)}" maxlength="60">
-        <label class="field">상세 설명 <span class="hint">(줄바꿈 그대로 보입니다. 줄이지 말고 전부 적어 주세요)</span></label>
+        <label class="field">안내 <span class="hint">(핵심만 짧게)</span></label>
         <textarea id="desc" class="tall" maxlength="3000">${escapeHtml(draft.desc || "")}</textarea>
+        <label class="field">원문 <span class="hint">(접어 두고 '원문 보기'로 보여 줍니다)</span></label>
+        <textarea id="original" maxlength="5000">${escapeHtml(draft.original || "")}</textarea>
         <label class="field">마감 <span class="hint">비우면 직접 마감할 때까지 받습니다</span></label>
         <input type="datetime-local" id="deadline" value="${toLocalInput(draft.deadlineMs)}">
         <label class="row" style="margin-top:12px"><input type="checkbox" id="pub" ${draft.publicResults ? "checked" : ""}> 모두에게 실시간 현황판 공개 (이름 포함)</label>
@@ -198,6 +200,7 @@ async function viewEdit(state, draft, hasResponses) {
     draft.group = $("#group").value;
     draft.title = $("#title").value;
     draft.desc = $("#desc").value;
+    draft.original = $("#original").value;
     const dl = $("#deadline").value;
     draft.deadlineMs = dl ? new Date(dl).getTime() : null;
     draft.publicResults = $("#pub").checked;
@@ -243,6 +246,7 @@ async function viewEdit(state, draft, hasResponses) {
         ...draft,
         title: draft.title.trim(),
         desc: draft.desc.trim(),
+        original: (draft.original || "").trim(),
         questions: draft.questions.map((q) => {
           const { _optText, ...rest } = q;
           if (["items", "choice", "multi"].includes(q.type)) {

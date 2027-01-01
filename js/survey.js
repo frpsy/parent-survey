@@ -225,6 +225,7 @@ async function render(survey, mine, message = "") {
       </div>
       <h1>${escapeHtml(survey.title)}</h1>
       ${survey.desc ? `<p>${escapeHtml(survey.desc)}</p>` : ""}
+      ${survey.original ? `<details class="orig"><summary>원문 보기</summary><p>${escapeHtml(survey.original)}</p></details>` : ""}
       <div class="meta" style="margin-top:6px">마감 ${escapeHtml(formatDeadline(survey.deadlineMs))}</div>
     </div>
     ${modeBanner()}
