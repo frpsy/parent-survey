@@ -234,3 +234,16 @@ test("돌봄 수요 양식은 그대로 저장할 수 있다", async () => {
   const errors = validateSurvey({ group: "grade", title: t.title, desc: t.desc, deadlineMs: null, questions: t.questions });
   assert.deepEqual(errors, []);
 });
+
+test("원문: 끝까지 그대로 보관하고 문안으로 되돌려도 같음", async () => {
+  const { parseSurveyText, surveyToText } = await import("../js/core.js");
+  const g = [{ id: "grade", name: "2학년" }];
+  const original = "안녕하세요.\n\n- 목록 줄\n마감: 원문 속 글자\n감사합니다.";
+  const text = `모임: 2학년\n제목: 공책작업\n안내: 핵심 한 줄\n질문: 글 | 메모 | 선택\n원문:\n${original}\n`;
+  const { survey: s, errors } = parseSurveyText(text, g);
+  assert.deepEqual(errors, []);
+  assert.equal(s.desc, "핵심 한 줄");
+  assert.equal(s.deadlineMs, null);
+  assert.equal(s.original, original);
+  assert.equal(parseSurveyText(surveyToText(s, g), g).survey.original, original);
+});

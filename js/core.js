@@ -445,7 +445,15 @@ export function parseSurveyText(text, groupList = []) {
   const errors = [];
   const s = { title: "", desc: "", group: "", deadlineMs: null, publicResults: true, status: "open", questions: [] };
   let last = null; // 마지막으로 연 필드: "desc" 또는 질문 객체
-  String(text || "").replace(/\r/g, "").split("\n").forEach((raw, idx) => {
+  // "원문:" 부터 끝까지는 해석하지 않고 그대로 보관 (단톡방 글에 "마감:" 같은 말이 있어도 안전)
+  let body = String(text || "").replace(/\r/g, "");
+  const cut = body.match(/^[ \t]*원문[ \t]*[:：]/m);
+  if (cut) {
+    const original = body.slice(cut.index + cut[0].length).replace(/\n\s*```\s*$/, "").trim();
+    if (original) s.original = original;
+    body = body.slice(0, cut.index);
+  }
+  body.split("\n").forEach((raw, idx) => {
     const line = raw.trim();
     const n = idx + 1;
     if (!line || line.startsWith("```")) return;
@@ -514,6 +522,7 @@ export function surveyToText(s, groupList = []) {
     lines.push(`질문: ${TYPE_TO_TEXT[q.type]} | ${q.label} | ${opts.join(" | ")}`);
     for (const o of q.options || []) lines.push(`- ${o.label}${o.price ? ` | ${o.price}` : ""}`);
   }
+  if (s.original) lines.push("원문:", s.original);
   return lines.join("\n");
 }
 
